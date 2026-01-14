@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://ctvqyfbytrbq6"]
+
+[ext_resource type="Script" uid="uid://b4clennfv1351" path="res://scripts/profile_builder.gd" id="1_h2way"]
+[ext_resource type="Texture2D" uid="uid://d47muyxq2p45" path="res://resources/icons/user-add-line.png" id="2_r4ld2"]
+[ext_resource type="Texture2D" uid="uid://ca5rnnp3krq8n" path="res://resources/icons/arrow-left-circle-line.png" id="3_2etut"]
+[ext_resource type="Texture2D" uid="uid://72eyeobtqqra" path="res://resources/icons/arrow-right-circle-line.png" id="4_mv3da"]
+
+[node name="Control" type="Control" unique_id=61609525]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProfileBuilder" type="Control" parent="." unique_id=1862356236]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h2way")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ProfileBuilder" unique_id=1900541905]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ProfileManager" type="HBoxContainer" parent="ProfileBuilder/VBoxContainer" unique_id=473194693]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BrowserPanel" type="Panel" parent="ProfileBuilder/VBoxContainer/ProfileManager" unique_id=2048255708]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ProfileBuilder/VBoxContainer/ProfileManager/BrowserPanel" unique_id=2081318760]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ManagerAction" type="HBoxContainer" parent="ProfileBuilder/VBoxContainer/ProfileManager/BrowserPanel/VBoxContainer" unique_id=102296328]
+layout_mode = 2
+
+[node name="ProfileList" type="ItemList" parent="ProfileBuilder/VBoxContainer/ProfileManager/BrowserPanel/VBoxContainer" unique_id=834572910]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+item_count = 1
+item_0/text = "<<New>>"
+item_0/icon = ExtResource("2_r4ld2")
+
+[node name="ViewerPanel" type="Panel" parent="ProfileBuilder/VBoxContainer/ProfileManager" unique_id=546477833]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ProfileBuilder/VBoxContainer/ProfileManager/ViewerPanel" unique_id=1883709852]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LineEdit" type="LineEdit" parent="ProfileBuilder/VBoxContainer/ProfileManager/ViewerPanel/VBoxContainer" unique_id=2050195751]
+layout_mode = 2
+
+[node name="NavigationBar" type="HBoxContainer" parent="ProfileBuilder/VBoxContainer" unique_id=1899930438]
+layout_mode = 2
+
+[node name="BackButtonContainer" type="MarginContainer" parent="ProfileBuilder/VBoxContainer/NavigationBar" unique_id=423046944]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NavigateBack" type="Button" parent="ProfileBuilder/VBoxContainer/NavigationBar/BackButtonContainer" unique_id=7158559]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Back"
+icon = ExtResource("3_2etut")
+
+[node name="NextButtonContainer" type="MarginContainer" parent="ProfileBuilder/VBoxContainer/NavigationBar" unique_id=1152273072]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NavigateNext" type="Button" parent="ProfileBuilder/VBoxContainer/NavigationBar/NextButtonContainer" unique_id=1815803307]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Start"
+icon = ExtResource("4_mv3da")
+icon_alignment = 2
+
+[node name="NewProfilePopup" type="PopupPanel" parent="ProfileBuilder" unique_id=1273605629]
+unique_name_in_owner = true
+oversampling_override = 1.0
+initial_position = 2
+size = Vector2i(320, 100)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ProfileBuilder/NewProfilePopup" unique_id=562923759]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewNameInput" type="LineEdit" parent="ProfileBuilder/NewProfilePopup/HBoxContainer" unique_id=1420171015]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter a name"
+
+[node name="ConfirmButton" type="Button" parent="ProfileBuilder/NewProfilePopup/HBoxContainer" unique_id=1777495892]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("2_r4ld2")
+
+[node name="Lobby" type="Control" parent="." unique_id=1328456510]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Session" type="Control" parent="." unique_id=1621494629]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
