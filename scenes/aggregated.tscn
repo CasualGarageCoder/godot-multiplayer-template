@@ -21,6 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h2way")
+profile_viewer_scene_path = "uid://cl602fx1v4u8i"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ProfileBuilder" unique_id=1900541905]
 layout_mode = 1
@@ -60,20 +61,10 @@ item_0/text = "<<New>>"
 item_0/icon = ExtResource("2_r4ld2")
 
 [node name="ViewerPanel" type="Panel" parent="ProfileBuilder/VBoxContainer/ProfileManager" unique_id=546477833]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
-
-[node name="VBoxContainer" type="VBoxContainer" parent="ProfileBuilder/VBoxContainer/ProfileManager/ViewerPanel" unique_id=1883709852]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="LineEdit" type="LineEdit" parent="ProfileBuilder/VBoxContainer/ProfileManager/ViewerPanel/VBoxContainer" unique_id=2050195751]
-layout_mode = 2
 
 [node name="NavigationBar" type="HBoxContainer" parent="ProfileBuilder/VBoxContainer" unique_id=1899930438]
 layout_mode = 2
@@ -113,8 +104,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 4.0
 offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
+offset_right = 316.0
+offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 

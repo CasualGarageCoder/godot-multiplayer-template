@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cl602fx1v4u8i"]
+
+[ext_resource type="Script" uid="uid://1rdml2ee14nw" path="res://scripts/ui/dummy/dummy_profile_viewer.gd" id="1_xa8qu"]
+
+[node name="DummyProfileViewer" type="VBoxContainer" unique_id=836071495]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xa8qu")
+
+[node name="AliasEdit" type="LineEdit" parent="." unique_id=1823698447]
+layout_mode = 2
