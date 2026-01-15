@@ -12,3 +12,4 @@ script = ExtResource("1_xa8qu")
 
 [node name="AliasEdit" type="LineEdit" parent="." unique_id=1823698447]
 layout_mode = 2
+editable = false

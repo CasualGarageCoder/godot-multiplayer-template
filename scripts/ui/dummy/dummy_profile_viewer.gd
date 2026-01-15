@@ -21,9 +21,12 @@ func validate_profile_update(property_name : String, accepted : bool, _value : V
 			alias_editor.add_theme_color_override("font_color", normal_font_color if accepted else invalid_value_font_color)
 
 func set_profile(p : UserProfile) -> bool:
+	alias_editor.editable = p != null
 	if p:
 		profile = p
 		alias_editor.text = profile.alias
 		alias_editor.add_theme_color_override("font_color", normal_font_color)
 		return true
-	return false
+	else:
+		alias_editor.clear()
+		return false

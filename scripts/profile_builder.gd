@@ -1,5 +1,9 @@
 extends Node
 
+signal move_next(selected : UserProfile)
+
+signal move_back()
+
 @export_file("*.tscn") var profile_viewer_scene_path : String
 
 @export var invalid_profile_name_color : Color = Color.DARK_RED
@@ -20,6 +24,10 @@ extends Node
 
 @onready var selected_profile : UserProfile
 
+@onready var button_next : Button = $%NavigateNext
+
+@onready var button_previous : Button = $%NavigateBack
+
 func _ready() -> void:
 	assert(not(profile_viewer_scene_path == null or profile_viewer_scene_path.is_empty()))
 	var profile_viewer_packed_scene : PackedScene = load(profile_viewer_scene_path)
@@ -38,6 +46,9 @@ func _ready() -> void:
 	profile_list.item_clicked.connect(_profile_list_item_selected)
 	new_profile_name.text_submitted.connect(_submit_new_profile_name)
 	new_profile_name.text_changed.connect(_on_new_profile_name_changed)
+
+	button_next.pressed.connect(func () -> void : if selected_profile : move_next.emit(selected_profile))
+	button_previous.pressed.connect(func () -> void: move_back.emit())
 
 func _profile_property_updated(property_name : String, value : Variant) -> void:
 	if selected_profile == null:
@@ -73,21 +84,28 @@ func _submit_new_profile_name(n : String) -> void:
 	selected_profile = nu
 	profile_viewer.set_profile(nu)
 	profile_list.select(profile_list.item_count - 1)
+	button_next.disabled = false
+	# TODO Profile list should provide an avatar instead of a delete icon.
 
 func _profile_list_item_selected(id : int, at_position: Vector2, _mouse_button_index: int) -> void:
 	if new_profile_popup.visible:
 		return
 	if profile_list.get_item_metadata(id): # If there's a meta-data, it means it's the "<<New>>" item.
+		selected_profile = null
+		button_next.disabled = true
+		profile_viewer.set_profile(null)
 		new_profile_name.clear()
 		new_profile_popup.show()
+		new_profile_name.grab_focus()
 	else:
 		var region : Rect2 = profile_list.get_item_rect(id)
 		var icon_region : Rect2 = Rect2(region.position, delete_profile_icon.get_size())
 		if icon_region.has_point(at_position):
-			print("Delete ?")
+			pass # Delete if certain mouse button ?
 		else:
 			selected_profile = profiles[profile_list.get_item_text(id)]
 			profile_viewer.set_profile(selected_profile)
+			button_next.disabled = false
 
 ## Retrieve user profiles list.
 func _retrieve_existing_profiles() -> Array[UserProfile]:
